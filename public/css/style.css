@@ -1,0 +1,1434 @@
+```css
+/* =========================
+   GLOBAL STYLING
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    color: #222222;
+    background-color: #fff;
+}
+
+.container {
+    flex: 1;
+}
+/* =========================
+   NAVBAR
+========================= */
+
+.main-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1050;
+    background-color: white;
+    height: 85px;
+    padding: 0 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    border-bottom: 1px solid #eee;
+}
+
+/* LOGO */
+
+.nav-logo a {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.nav-logo i {
+    font-size: 35px;
+    color: #ff385c;
+}
+
+.nav-logo span {
+    color: #ff385c;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+
+/* CATEGORIES */
+
+.nav-categories {
+    display: flex;
+    gap: 40px;
+    height: 100%;
+    align-items: center;
+}
+
+.nav-category {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #717171;
+    font-size: 14px;
+    height: 100%;
+    justify-content: center;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-category i {
+    font-size: 22px;
+}
+
+.nav-category:hover,
+.nav-category.active {
+    color: #222;
+    border-bottom-color: #222;
+}
+
+
+/* RIGHT NAVIGATION */
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.host-link {
+    text-decoration: none;
+    color: #222;
+    font-weight: 600;
+}
+
+.host-link:hover {
+    background: #f7f7f7;
+    border-radius: 25px;
+    padding: 10px;
+}
+
+.profile-button {
+    border: 1px solid #ddd;
+    border-radius: 30px;
+    background: white;
+    padding: 10px 14px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    cursor: pointer;
+}
+
+.profile-button i {
+    font-size: 18px;
+}
+
+
+/* =========================
+   SEARCH BAR
+========================= */
+
+.search-container {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.search-bar {
+    width: 700px;
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+    border-radius: 50px;
+    border: 1px solid #ddd;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    padding: 8px 10px;
+    background: white;
+}
+
+.search-item {
+    flex: 1;
+    padding: 0 20px;
+    border-right: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+}
+.search-item label {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.search-item input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 13px;
+    background: transparent;
+}
+
+.search-button {
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: #ff385c;
+    color: white;
+    font-size: 17px;
+}
+
+
+/* =========================
+   HOME SECTION
+========================= */
+
+.home-section {
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+
+/* SLIDER BUTTONS */
+
+.slider-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.slider-buttons button {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 1px solid #ddd;
+    background: white;
+}
+
+.slider-buttons button:hover {
+    background: #eee;
+}
+
+
+/* =========================
+   LISTING CARDS
+========================= */
+
+.listing-slider {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px 20px;
+    overflow: visible;
+}
+
+/* LISTING CARD */
+
+.listing-card {
+    width: 100%;
+    min-width: 0;
+}
+
+/* LISTING IMAGE */
+
+.listing-image {
+    position: relative;
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.listing-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.listing-image:hover img {
+    transform: scale(1.05);
+}
+@media (max-width: 991px) {
+    .listing-slider {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .listing-slider {
+        grid-template-columns: 1fr;
+    }
+
+    .listing-image {
+        height: 250px;
+    }
+}
+
+
+/* BADGE */
+
+.guest-badge {
+    position: absolute;
+    top: 12px;
+    left: 10px;
+    background: white;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* HEART */
+
+.wishlist-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+    text-shadow: 0 1px 4px #333;
+}
+
+.wishlist-btn.liked {
+    color: #ff385c;
+}
+
+
+/* LISTING DETAILS */
+
+.listing-details {
+    text-decoration: none;
+    color: #222;
+    display: block;
+    margin-top: 10px;
+}
+
+.listing-details h5 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.listing-details p {
+    font-size: 13px;
+    margin: 0;
+}
+
+.listing-details p span {
+    color: #717171;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width: 768px) {
+
+    .main-navbar {
+        height: 70px;
+        padding: 0 15px;
+    }
+
+    .nav-logo span {
+        display: none;
+    }
+
+    .nav-logo i {
+        font-size: 30px;
+    }
+
+    .nav-categories {
+        display: none;
+    }
+
+    .host-link {
+        font-size: 12px;
+    }
+
+    .nav-right {
+        gap: 10px;
+    }
+
+    .search-container {
+        padding: 12px;
+    }
+
+    .search-bar {
+        width: 100%;
+    }
+
+    .search-item {
+        padding: 0 8px;
+    }
+
+    .search-item label {
+        font-size: 11px;
+    }
+
+    .search-item input {
+        font-size: 11px;
+    }
+
+    .search-button {
+        width: 40px;
+        height: 40px;
+    }
+
+    .listing-card {
+        min-width: 190px;
+        width: 190px;
+    }
+
+    .listing-image {
+        height: 160px;
+    }
+
+}
+
+@media(max-width: 480px) {
+
+    .host-link {
+        display: none;
+    }
+
+    .profile-button {
+        padding: 9px 12px;
+    }
+
+    .filter-container {
+        gap: 22px;
+    }
+
+    .section-heading h3 {
+        font-size: 17px;
+    }
+
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.f-info {
+    display: flex;
+    position: sticky;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 15px;
+    padding: 25px 0;
+    background-color: #f7f7f7;
+    color: #222222;
+}
+
+.f-info-socials,
+.f-info-links {
+    display: flex;
+    gap: 1rem;
+    font-size: 1rem;
+}
+
+.f-info-socials a {
+    color: #222222;
+    transition: color 0.2s;
+}
+
+.f-info-socials a:hover {
+    color: #fe424d;
+}
+
+.f-info-links a {
+    text-decoration: none;
+    color: #555;
+}
+
+.f-info-links a:hover {
+    text-decoration: underline;
+    color: #fe424d;
+}
+
+/* =========================
+   LISTING CARDS
+========================= */
+
+.listingcard {
+    border: none !important;
+    margin-bottom: 2rem;
+    transition: transform 0.25s ease;
+}
+
+.listingcard:hover {
+    transform: translateY(-4px);
+}
+
+.card-img-top {
+    width: 100%;
+    height: 20rem;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.card-body {
+    padding: 12px 0 !important;
+}
+
+.listing-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.listing-link:hover {
+    color: inherit;
+}
+
+.card-img-overlay {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    border-radius: 12px;
+}
+
+.card-img-overlay:hover {
+    opacity: 0.15;
+    background-color: white;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.edit-btn {
+    background-color: #fe424d;
+    border: none;
+    color: white;
+    transition: background-color 0.2s;
+}
+
+.edit-btn:hover {
+    background-color: #e93642;
+    color: white;
+}
+
+/* =========================
+   SHOW LISTING PAGE
+========================= */
+
+.show-img {
+    width: 100%;
+    height: 50vh;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.btns {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.show-card {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.alert {
+    margin-top: 10px;
+}
+
+/* =========================
+   MAPBOX
+========================= */
+
+#map {
+    height: 450px;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Custom Home Marker */
+
+.home-marker {
+    width: 40px;
+    height: 40px;
+    background-color: #222;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+}
+
+.home-marker i {
+    color: white;
+    font-size: 18px;
+    z-index: 2;
+}
+
+.home-marker::after {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background-color: #222;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    z-index: 1;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 768px) {
+
+    .card-img-top {
+        height: 17rem;
+    }
+
+    .show-img {
+        height: 35vh;
+    }
+
+    #map {
+        height: 350px;
+    }
+
+    .f-info {
+        padding: 20px 10px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .card-img-top {
+        height: 15rem;
+    }
+
+    .show-img {
+        height: 30vh;
+    }
+
+    #map {
+        height: 300px;
+    }
+}
+
+/* Listing cards */
+.listingcard {
+    border: none !important;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    background: white;
+}
+
+.listingcard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.card-img-top {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.card-body {
+    padding: 12px 2px !important;
+}
+
+.card-title {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 8px;
+}
+
+.card-text {
+    font-size: 0.95rem;
+    margin-bottom: 0;
+}
+
+.listing-link {
+    text-decoration: none;
+    color: #222;
+    display: block;
+}
+
+/* NAVBAR */
+
+.brand-icon {
+    color: #fe424d;
+    font-size: 2rem;
+    margin-right: 8px;
+}
+
+.brand-name {
+    color: #fe424d;
+    font-weight: 700;
+    font-size: 1.4rem;
+}
+
+.nav-search {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 30px;
+    padding: 5px 8px 5px 15px;
+}
+
+.nav-search input {
+    border: none;
+    outline: none;
+    width: 180px;
+}
+
+.nav-search button {
+    border: none;
+    background: #fe424d;
+    color: white;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+}
+
+.host-link {
+    font-weight: 600;
+}
+
+.signup-btn {
+    background: #fe424d;
+    color: white !important;
+    border-radius: 25px;
+    padding: 8px 18px !important;
+}
+
+/* MOBILE ACTION ICONS */
+
+.mobile-actions {
+    display: none;
+    align-items: center;
+    gap: 15px;
+    margin-left: auto;
+    margin-right: 12px;
+}
+
+.mobile-actions a {
+    color: #222;
+    font-size: 18px;
+}
+
+/* CATEGORY FILTERS */
+
+.category-bar {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    padding: 18px 30px;
+    overflow-x: auto;
+    white-space: nowrap;
+    border-bottom: 1px solid #eee;
+    background: white;
+}
+
+.category-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #717171;
+    text-decoration: none;
+    font-size: 13px;
+    min-width: 65px;
+    transition: 0.2s;
+}
+
+.category-item i {
+    font-size: 22px;
+}
+
+.category-item:hover {
+    color: #222;
+    border-bottom: 2px solid #222;
+}
+
+/* LISTING CARDS */
+
+.listingcard {
+    position: relative;
+    border: none !important;
+    overflow: hidden;
+    border-radius: 15px;
+    transition: transform 0.25s ease;
+}
+
+.listingcard:hover {
+    transform: translateY(-4px);
+}
+
+.card-img-top {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: transform 0.4s ease;
+}
+
+.listingcard:hover .card-img-top {
+    transform: scale(1.04);
+}
+
+.card-body {
+    padding: 12px 2px !important;
+}
+
+.listing-link {
+    text-decoration: none;
+    color: #222;
+}
+
+/* WISHLIST */
+
+.wishlist-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 5;
+    background: white;
+    border: none;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    font-size: 19px;
+    color: #333;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.wishlist-btn:hover {
+    color: #fe424d;
+    transform: scale(1.1);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 991px) {
+
+    .mobile-actions {
+        display: flex;
+    }
+
+    .nav-search {
+        display: none;
+    }
+
+    .navbar-collapse .navbar-nav {
+        align-items: flex-start !important;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .brand-name {
+        font-size: 1.1rem;
+    }
+
+    .brand-icon {
+        font-size: 1.6rem;
+    }
+
+    .mobile-actions {
+        gap: 12px;
+    }
+
+    .mobile-actions a {
+        font-size: 16px;
+    }
+
+    .category-bar {
+        padding: 15px;
+        gap: 25px;
+    }
+
+    .card-img-top {
+        height: 250px;
+    }
+
+}
+/* SEARCH BAR */
+
+.search-container {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.search-bar {
+    width: 850px;
+    min-height: 66px;
+    display: flex;
+    align-items: center;
+    border-radius: 50px;
+    border: 1px solid #ddd;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    padding: 5px;
+    background: white;
+}
+
+/* INDIVIDUAL SEARCH ITEMS */
+
+.search-item {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid #ddd;
+    border-radius: 35px;
+    transition: background 0.2s ease;
+    cursor: pointer;
+}
+
+.search-item label {
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.search-item input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* HOVER EFFECT */
+
+.search-item:hover {
+    background: #ebebeb;
+}
+
+/* SELECTED / FOCUSED EFFECT */
+
+.search-item:focus-within {
+    background: #ebebeb;
+    box-shadow: 0 0 0 1px #222;
+}
+
+/* SEARCH BUTTON */
+
+.search-button {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background: #ff385c;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.search-button:hover {
+    background: #e31c5f;
+}
+
+/* CALENDAR */
+
+.flatpickr-calendar {
+    border-radius: 15px !important;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.15) !important;
+    padding: 10px;
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange {
+    background: #ff385c !important;
+    border-color: #ff385c !important;
+}
+
+.flatpickr-day.inRange {
+    background: #ffe4e9 !important;
+    border-color: #ffe4e9 !important;
+    box-shadow: none !important;
+}
+
+/* MOBILE */
+
+@media(max-width: 768px) {
+
+    .search-bar {
+        width: 100%;
+    }
+
+    .search-item {
+        padding: 8px;
+    }
+
+    .search-item label {
+        font-size: 11px;
+    }
+
+    .search-item input {
+        font-size: 11px;
+    }
+
+    .search-button {
+        width: 40px;
+        height: 40px;
+    }
+
+}
+
+/* Remove unnecessary left and right margins */
+.container {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding-left: 30px !important;
+    padding-right: 30px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* Listing grid */
+.listing-slider {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px 20px;
+}
+
+.listing-card {
+    width: 100%;
+    min-width: 0;
+}
+
+@media (max-width: 768px) {
+    .listing-slider {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .listing-slider {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================================
+   REFINED NAVBAR + SEARCH BAR
+   Keep this section at the VERY BOTTOM of style.css
+========================================================= */
+
+/* The whole header sticks; the inner navbar does not. */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1050;
+    width: 100%;
+    background: #fff;
+    overflow: visible;
+}
+
+/* First row */
+.main-navbar {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 85px;
+    padding: 0 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    transition: height 0.3s ease;
+}
+
+/* Logo */
+.nav-logo,
+.nav-right {
+    position: relative;
+    z-index: 4;
+    flex-shrink: 0;
+}
+
+.nav-logo a {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+}
+
+.nav-logo i {
+    color: #ff385c;
+    font-size: 35px;
+}
+
+.nav-logo span {
+    color: #ff385c;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+/* Categories */
+.nav-categories {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    height: 100%;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.nav-category {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 100%;
+    color: #717171;
+    font-size: 14px;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-category i {
+    font-size: 22px;
+}
+
+.nav-category:hover,
+.nav-category.active {
+    color: #222;
+    border-bottom-color: #222;
+}
+
+/* Right-side actions */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.host-link {
+    color: #222;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.host-link:hover {
+    padding: 10px;
+    border-radius: 25px;
+    background: #f7f7f7;
+}
+
+.profile-button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    border-radius: 30px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.profile-button i {
+    font-size: 18px;
+}
+
+/* Search row in normal/top-of-page state */
+.search-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 15px 20px 20px;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    transition: padding 0.3s ease;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    width: min(850px, 100%);
+    min-height: 66px;
+    padding: 5px;
+    border: 1px solid #ddd;
+    border-radius: 50px;
+    background: #fff;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+}
+
+.search-item {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 10px 22px;
+    border-right: 1px solid #ddd;
+    border-radius: 35px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.search-item label {
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.search-item input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: 13px;
+}
+
+.search-item:hover,
+.search-item:focus-within {
+    background: #ebebeb;
+}
+
+.search-item:focus-within {
+    box-shadow: 0 0 0 1px #222;
+}
+
+.search-button {
+    display: flex;
+    flex: 0 0 48px;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    background: #ff385c;
+    color: #fff;
+    font-size: 17px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.search-button:hover {
+    background: #e31c5f;
+}
+
+/* Compact state after scrolling:
+   categories disappear and the search bar moves into row one. */
+.site-header.is-scrolled {
+    height: 85px;
+    background: #fff;
+}
+
+.site-header.is-scrolled .main-navbar {
+    height: 85px;
+    border-bottom: 0;
+}
+
+.site-header.is-scrolled .nav-categories {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.site-header.is-scrolled .search-container {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 3;
+    width: min(48%, 850px);
+    height: 85px;
+    margin: 0;
+    padding: 0;
+    transform: translateX(-50%);
+    border: 0;
+    background: transparent;
+}
+
+.site-header.is-scrolled .search-bar {
+    width: 100%;
+    min-height: 58px;
+    height: 58px;
+    padding: 4px;
+    box-shadow: none;
+}
+
+.site-header.is-scrolled .search-item {
+    padding: 6px 12px;
+}
+
+.site-header.is-scrolled .search-item label {
+    font-size: 11px;
+}
+
+.site-header.is-scrolled .search-item input {
+    font-size: 12px;
+}
+
+/* Calendar styling */
+.flatpickr-calendar {
+    z-index: 2000 !important;
+    padding: 10px;
+    border-radius: 15px !important;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange {
+    border-color: #ff385c !important;
+    background: #ff385c !important;
+}
+
+.flatpickr-day.inRange {
+    border-color: #ffe4e9 !important;
+    background: #ffe4e9 !important;
+    box-shadow: none !important;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .main-navbar {
+        height: 70px;
+        padding: 0 15px;
+        gap: 10px;
+    }
+
+    .nav-logo span {
+        display: none;
+    }
+
+    .nav-logo i {
+        font-size: 30px;
+    }
+
+    .nav-categories {
+        display: none;
+    }
+
+    .nav-right {
+        gap: 10px;
+    }
+
+    .host-link {
+        font-size: 12px;
+    }
+
+    .search-container {
+        padding: 12px;
+    }
+
+    .search-bar {
+        width: 100%;
+    }
+
+    .search-item {
+        padding: 8px;
+    }
+
+    .search-item label {
+        font-size: 11px;
+    }
+
+    .search-item input {
+        font-size: 11px;
+    }
+
+    .search-button {
+        flex-basis: 40px;
+        width: 40px;
+        height: 40px;
+    }
+
+    /* Keep compact search inside the first row on tablet. */
+    .site-header.is-scrolled {
+        height: 70px;
+    }
+
+    .site-header.is-scrolled .main-navbar {
+        height: 70px;
+    }
+
+    .site-header.is-scrolled .search-container {
+        width: 56%;
+        height: 70px;
+    }
+
+    .site-header.is-scrolled .search-bar {
+        height: 52px;
+        min-height: 52px;
+    }
+
+    .site-header.is-scrolled .search-item {
+        padding: 5px 7px;
+    }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+    .host-link {
+        display: none;
+    }
+
+    .profile-button {
+        padding: 9px 12px;
+    }
+
+    .site-header.is-scrolled .search-container {
+        left: calc(50% + 8px);
+        width: calc(100% - 125px);
+    }
+
+    .site-header.is-scrolled .search-bar {
+        height: 48px;
+        min-height: 48px;
+    }
+
+    .site-header.is-scrolled .search-item {
+        padding: 4px 6px;
+    }
+
+    .site-header.is-scrolled .search-item label {
+        font-size: 10px;
+    }
+
+    .site-header.is-scrolled .search-item input {
+        font-size: 10px;
+    }
+
+    .site-header.is-scrolled .search-button {
+        flex-basis: 36px;
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+    }
+}

@@ -1,0 +1,50 @@
+<% layout('/layouts/boilerplate.ejs') -%>
+<div class="row">
+<div class="col-8 offset-2">
+    <br>
+    <h3>Edit your Listing</h3>
+    <br>
+    <form method="POST" action="/listings/<%= list._id %>/edit?_method=PATCH" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label for="title" class="form-label fw-bold">Title</label>
+            <input name="listing[title]" class="form-control" type="text" value="<%= list.title %>" required>
+        </div>
+        
+        <div class="mb-3">
+            <label for="description" class="form-label fw-bold">Description</label>
+            <textarea name="listing[description]" class="form-control" rows="3"><%= list.description %></textarea>
+        </div>
+        
+        <div class="mb-3">
+            <label for="originalImage">Original Image :</label><br>
+           <img src="<%= list.image.url %>"
+           name="originalImage"
+     class="card-img-top show-img"
+     height="100"
+     width="50"
+     alt="<%= list.title %>"
+     style="width: 300px; height: 200px; object-fit: cover;"><br><br>
+            <label for="image" class="form-label fw-bold">Image : </label>
+            <input name="listing[image]" type="file" class="form-control" >
+        </div>
+
+        <div class="row">
+            <div class="mb-3 col-md-4">
+                <label for="price" class="form-label fw-bold">Price</label>
+                <input name="listing[price]" type="number" class="form-control" value="<%= list.price %>">
+            </div>
+            
+            <div class="mb-3 col-md-8">
+                <label for="country" class="form-label fw-bold">Country</label>
+                <input name="listing[country]" type="text" class="form-control" value="<%= list.country %>">
+            </div>
+        </div>
+         <div class="mb-3">
+            <label for="location" class="form-label fw-bold">Location</label>
+            <input name="listing[location]" type="text" class="form-control" value="<%= list.location %>">
+        </div>
+        
+        <button type="submit" class="btn btn-dark mt-3">Edit</button><br><br>
+    </form>
+</div>
+</div>

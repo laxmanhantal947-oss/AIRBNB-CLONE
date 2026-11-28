@@ -1,0 +1,93 @@
+<% layout('/layouts/boilerplate.ejs') -%>
+    
+       
+<div class="section-heading">
+<section class="home-section">
+
+    <div class="listing-slider" id="listingSlider">
+
+        <% for (let list of allList) { %>
+
+            <div class="listing-card">
+
+                <div class="listing-image">
+
+                    <a href="/listings/<%= list._id %>">
+
+                        <img
+                            src="<%= list.image.url %>"
+                            alt="<%= list.title %>"
+                        >
+
+                    </a>
+
+                    <span class="guest-badge">
+                        Guest favourite
+                    </span>
+
+                    <button class="wishlist-btn"
+                            type="button"
+                            aria-label="Add to wishlist">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+                </div>
+
+
+                <a href="/listings/<%= list._id %>"
+                   class="listing-details">
+
+                    <h5><%= list.title %></h5>
+
+                    <p>
+                        ₹<%= list.price.toLocaleString("en-IN") %>
+                        <span> / night</span>
+                    </p>
+
+                </a>
+
+            </div>
+
+        <% } %>
+
+    </div>
+
+</section>
+
+
+<!-- WISHLIST AND SLIDER SCRIPT -->
+
+<script>
+
+    function scrollListings(direction) {
+
+        const slider = document.getElementById("listingSlider");
+
+        slider.scrollBy({
+            left: direction * 350,
+            behavior: "smooth"
+        });
+
+    }
+
+
+    document.querySelectorAll(".wishlist-btn").forEach(button => {
+
+        button.addEventListener("click", function(event) {
+
+            event.preventDefault();
+
+            const icon = this.querySelector("i");
+
+            icon.classList.toggle("fa-regular");
+            icon.classList.toggle("fa-solid");
+
+            this.classList.toggle("liked");
+
+        });
+
+    });
+
+</script>

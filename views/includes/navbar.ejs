@@ -1,0 +1,118 @@
+<header class="site-header">
+
+    <!-- MAIN NAVBAR -->
+    <nav class="main-navbar">
+
+        <div class="nav-logo">
+            <a href="/listings">
+                <i class="fa-brands fa-airbnb"></i>
+                <span>Wanderlust</span>
+            </a>
+        </div>
+
+        <!-- Categories -->
+        <div class="nav-categories">
+
+            <a href="/listings" class="nav-category active">
+                <i class="fa-solid fa-house"></i>
+                <span>Homes</span>
+            </a>
+
+            <a href="/listings" class="nav-category">
+                <i class="fa-solid fa-mountain-sun"></i>
+                <span>Experiences</span>
+            </a>
+
+            <a href="/listings" class="nav-category">
+                <i class="fa-solid fa-concierge-bell"></i>
+                <span>Services</span>
+            </a>
+
+        </div>
+
+        <!-- Right side -->
+        <div class="nav-right">
+
+            <a href="/listings/new" class="host-link">
+                Become a host
+            </a>
+
+            <div class="dropdown">
+
+                <button class="profile-button"
+                    data-bs-toggle="dropdown">
+
+                    <i class="fa-regular fa-circle-user"></i>
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-end">
+
+                    <% if (!currUser) { %>
+
+                        <li>
+                            <a class="dropdown-item" href="/signup">Sign up</a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="/login">Log in</a>
+                        </li>
+
+                    <% } else { %>
+
+                        <li>
+                            <a class="dropdown-item" href="/listings/new">Create listing</a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="/logout">Log out</a>
+                        </li>
+
+                    <% } %>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- SEARCH BAR -->
+    <div class="search-container">
+
+        <form action="/listings" method="GET" class="search-bar">
+
+            <div class="search-item">
+                <label>Where</label>
+                <input type="text" name="search"
+                    placeholder="Search destinations">
+            </div>
+
+            <div class="search-item when-item">
+                <label>When</label>
+
+                <input type="text" id="datePicker"
+                    placeholder="Add dates" readonly>
+
+                <input type="hidden" name="checkin" id="checkin">
+                <input type="hidden" name="checkout" id="checkout">
+            </div>
+
+            <div class="search-item">
+                <label>Who</label>
+                <input type="number" name="guests"
+                    placeholder="Add guests" min="1">
+            </div>
+
+            <button type="submit" class="search-button">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+        </form>
+
+    </div>
+
+</header>
