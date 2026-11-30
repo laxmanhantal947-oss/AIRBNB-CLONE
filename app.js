@@ -28,7 +28,21 @@ const User = require('./models/user.js');
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
+
 const dburl = process.env.ATLAS_URL ;
+async function main() {
+    await mongoose.connect(dburl);
+
+    console.log("MongoDB connected successfully.");
+
+    app.listen(process.env.PORT || 4000, () => {
+        console.log("App is listening.");
+    });
+}
+
+main().catch((err) => {
+    console.error("MongoDB connection failed:", err);
+});
 const sessionOption = {
     store: MongoStore.create({
         mongoUrl: dburl,
