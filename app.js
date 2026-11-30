@@ -32,13 +32,16 @@ app.set('views', path.join(__dirname, 'views'));
 const dburl = process.env.ATLAS_URL ;
 async function main() {
     await mongoose.connect(dburl);
-
     console.log("MongoDB connected successfully.");
 
     app.listen(process.env.PORT || 4000, () => {
         console.log("App is listening.");
     });
 }
+
+main().catch((err) => {
+    console.error("MongoDB connection failed:", err);
+});
 
 main().catch((err) => {
     console.error("MongoDB connection failed:", err);
