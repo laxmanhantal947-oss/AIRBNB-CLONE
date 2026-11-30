@@ -100,6 +100,9 @@ main().then((res) => {
 async function main() {
          await mongoose.connect(dburl);
      }
+app.get('/', (req, res) => {
+    res.redirect('/listings');
+});
 
 app.use('/listings',listingRouter);
 app.use('/listings/:id/review',reviewRouter);
